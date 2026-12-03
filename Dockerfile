@@ -33,8 +33,8 @@ FROM ghcr.io/milesburton/aprs-station-map-base:latest
 WORKDIR /app
 
 # Copy package files and install production dependencies only
-COPY package.json ./
-RUN npm install --omit=dev
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
 # Copy bundled backend
 COPY --from=builder /app/dist-server/index.js ./dist-server/index.js
