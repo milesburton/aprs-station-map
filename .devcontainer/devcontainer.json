@@ -47,7 +47,6 @@
     "source=${localEnv:HOME}/.config/claude,target=/home/node/.config/claude,type=bind,consistency=cached",
     "source=${localEnv:HOME}/.config/gh,target=/home/node/.config/gh,type=bind,consistency=cached",
     "source=${localEnv:HOME}/.gitconfig,target=/home/node/.gitconfig,type=bind,consistency=cached",
-    "source=aprs-station-map-fly-config,target=/home/node/.fly,type=volume",
     "source=aprs-station-map-fish-config,target=/home/node/.config/fish,type=volume",
     "source=aprs-station-map-claude-mem,target=/home/node/.claude-mem,type=volume",
     "source=aprs-station-map-gemini-code-assist,target=/home/node/.vscode-server/data/User/globalStorage/google.geminicodeassist,type=volume",

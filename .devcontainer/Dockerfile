@@ -48,9 +48,6 @@ RUN apt-get update && apt-get install -y \
 
 RUN npm install -g nodemon typescript ts-node
 
-# Install flyctl
-RUN curl -L https://fly.io/install.sh | FLYCTL_INSTALL=/usr/local sh
-
 RUN echo "node ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers.d/node \
     && chmod 0440 /etc/sudoers.d/node \
     && chown -R node:node /workspace
@@ -72,12 +69,10 @@ RUN mkdir -p \
     /home/node/.vscode-server/data/User/globalStorage/google.geminicodeassist \
     /home/node/.vscode-server/data/User/globalStorage/rooveterinaryinc.roo-cline \
     /home/node/.vscode-server/data/User/globalStorage/continue.continue \
-    /home/node/.fly \
     /home/node/.claude-mem \
     /home/node/.continue \
     && chown -R node:node \
     /home/node/.vscode-server \
-    /home/node/.fly \
     /home/node/.claude-mem \
     /home/node/.continue
 

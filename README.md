@@ -2,11 +2,10 @@
 
 [![CI](https://github.com/milesburton/aprs-station-map/actions/workflows/ci.yml/badge.svg?label=tests)](https://github.com/milesburton/aprs-station-map/actions/workflows/ci.yml)
 [![Docker Build](https://github.com/milesburton/aprs-station-map/actions/workflows/docker-build.yml/badge.svg)](https://github.com/milesburton/aprs-station-map/actions/workflows/docker-build.yml)
-[![Deploy](https://github.com/milesburton/aprs-station-map/actions/workflows/deploy.yml/badge.svg)](https://github.com/milesburton/aprs-station-map/actions/workflows/deploy.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node 22](https://img.shields.io/badge/node-22-green.svg)](https://nodejs.org)
 
-**Live:** https://aprs-station-map.fly.dev
+Runs on a Raspberry Pi at home in KISS mode (SDR/TNC).
 
 ![Map overview showing APRS stations around London with distance rings, toolbar filters, and diagnostics panel](docs/screenshots/map-overview.png)
 
@@ -95,46 +94,11 @@ Set `KISS_ENABLED=true` **and** `APRS_IS_ENABLED=true` to ingest from a local TN
 | `APRS_IS_PASSCODE` | `-1` for read-only, or your passcode to authenticate | `-1` |
 | `APRS_IS_FILTER` | Server-side filter e.g. `r/LAT/LON/KM` | _(all packets)_ |
 
-## Fly.io Deployment
-
-The app deploys to Fly.io automatically on push to `main` (after tests pass). Read-only mode requires no licensed callsign.
-
-### First-time setup
-
-```bash
-flyctl auth login
-flyctl apps create aprs-station-map
-flyctl volumes create aprs_data --size 1 --region lhr
-```
-
-### Set secrets
-
-```bash
-# Read-only mode (no callsign needed)
-flyctl secrets set \
-  DATA_SOURCE=aprs-is \
-  STATION_CALLSIGN=NOCALL \
-  APRS_IS_PASSCODE=-1 \
-  APRS_IS_FILTER="r/51.5/-0.1/200"
-
-# Authenticated mode (licensed callsign)
-flyctl secrets set \
-  DATA_SOURCE=aprs-is \
-  STATION_CALLSIGN=M0LHA \
-  APRS_IS_PASSCODE=<your-passcode> \
-  STATION_LATITUDE=<lat> \
-  STATION_LONGITUDE=<lon>
-```
-
-### GitHub Actions deploy
-
-Add `FLY_API_TOKEN` as a repository secret (generate with `flyctl tokens create deploy`). Pushes to `main` will deploy automatically after tests pass.
-
 ## Development
 
 ![Diagnostics panel showing station stats, packet feed, and connection status](docs/screenshots/diagnostics-panel.png)
 
-Open in VS Code with the Dev Containers extension — fish shell, flyctl, and all tooling are pre-installed.
+Open in VS Code with the Dev Containers extension — fish shell and all tooling are pre-installed.
 
 ```bash
 npm run validate    # lint + typecheck + tests
@@ -154,7 +118,7 @@ docker compose -f .appcontainer/compose.yaml down
 
 ## Data Persistence
 
-Stations and packet history are stored in a SQLite database inside the `aprs-data` Docker volume (or `/app/data` on Fly.io). Data survives container restarts.
+Stations and packet history are stored in a SQLite database inside the `aprs-data` Docker volume. Data survives container restarts.
 
 History is retained for **7 days** and cleaned up automatically overnight.
 
