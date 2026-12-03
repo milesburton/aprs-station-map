@@ -8,7 +8,7 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Unit Tests
 
     steps:
@@ -33,7 +33,7 @@ jobs:
         run: npm test
 
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: E2E Tests
 
     steps:
@@ -75,7 +75,7 @@ jobs:
 
   deploy:
     needs: [test, e2e]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     name: Deploy to Fly.io
 
     steps:
