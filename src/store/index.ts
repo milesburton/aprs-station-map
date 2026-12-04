@@ -9,7 +9,7 @@ import {
   REGISTER,
   REHYDRATE,
 } from 'redux-persist'
-import storage from 'redux-persist/lib/storage'
+import { createLocalStorage } from './local-storage'
 
 import connectionReducer from './slices/connection-slice'
 import dataReducer from './slices/data-slice'
@@ -27,7 +27,7 @@ const rootReducer = combineReducers({
 
 const persistConfig = {
   key: 'aprs-station-map',
-  storage,
+  storage: createLocalStorage(),
   whitelist: ['filters', 'map'],
 }
 
