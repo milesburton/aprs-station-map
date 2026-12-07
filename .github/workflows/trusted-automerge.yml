@@ -12,7 +12,7 @@ permissions:
   pull-requests: write
   checks: read
   statuses: read
-  actions: read
+  actions: write
 
 concurrency:
   group: trusted-automerge-${{ github.event.pull_request.number }}
@@ -33,6 +33,8 @@ jobs:
       GH_REPO: ${{ github.repository }}
       PR_URL: ${{ github.event.pull_request.html_url }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      # Workflows to start after the merge, separated by spaces.
+      DEPLOY_WORKFLOWS: "deploy.yml docker-build.yml"
     steps:
       - name: Wait for all other checks to pass
         env:
@@ -90,3 +92,15 @@ jobs:
         run: |
           gh pr merge "$PR_URL" --squash --delete-branch --match-head-commit "$HEAD_SHA" ||
             gh pr merge "$PR_URL" --merge --delete-branch --match-head-commit "$HEAD_SHA"
+
+      # Merges made with GITHUB_TOKEN do not trigger push workflows.
+      - name: Start deploys
+        if: env.DEPLOY_WORKFLOWS != ''
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set -euo pipefail
+          sleep 10
+          for workflow in $DEPLOY_WORKFLOWS; do
+            gh workflow run "$workflow" --ref "$BASE_REF"
+          done
